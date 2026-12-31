@@ -43,7 +43,7 @@ The Universal Non-Destruction Constraint (UNDC) is a framework for AI systems th
 The UNDC includes:
 
 - **ZK Circuit** — a Groth16 circuit that proves a blinded Merkle-membership statement about a syscall
-- **eBPF LSM Module** — an LSM hook that compiles, loads, attaches to `bprm_check_security`, and fires on every `execve`; enforcement lookup unresolved (see issue #23)
+- **eBPF LSM Module** — an LSM hook that compiles, loads, attaches to `bprm_check_security`, and demonstrated selective execution denial on October 4, 2026 (see [resolved issue #23](https://github.com/RootArchitect-UNDC/Universal-Non-Destruction-Constraint-UNDC/issues/23)).
 - **Economic Framework** — licensing structure with 13 defined revenue streams (documents)
 - **Governance Documents** — Jubilee Constitution, Sovereign Defense Protocol, Commercial License
 - **Sovereign Record** — hashed artifacts anchored to Bitcoin via OpenTimestamps
@@ -52,8 +52,9 @@ The UNDC includes:
 
 ## 🔥 REFERENCE IMPLEMENTATION — STATUS
 
-**Status:** Runtime assembly complete; hook attached and firing; enforcement lookup unresolved (issue #23).
-**Date Completed:** September 11, 2026
+**Status:** Runtime assembly complete; selective execution denial demonstrated on October 4, 2026. Issue #23 was closed as resolved.
+**Runtime assembly completed:** September 11, 2026  
+**Targeted enforcement demonstrated:** October 4, 2026
 **Chain of Custody:** Intact (Piece #0 → Piece #7)
 
 Eight pieces were written, hashed, and anchored to the Bitcoin blockchain via OpenTimestamps. Each piece chains to the one before it.
@@ -75,7 +76,7 @@ Eight pieces were written, hashed, and anchored to the Bitcoin blockchain via Op
 
 | Layer | Function | Piece | State |
 |-------|----------|-------|-------|
-| Layer 1 | Kernel interception (eBPF LSM hooks) | Piece #3 | Loaded, attached, firing; enforcement lookup unresolved (issue #23) |
+| Layer 1 | Kernel interception (eBPF LSM hooks) | Piece #3 | Loaded, attached and selectively enforcing in the demonstrated test configuration |
 | Layer 2 | Event witness (userspace daemon) | Piece #4 | Wired and consuming events in real time |
 | Layer 3 | Cryptographic verification (ZK bridge + Merkle) | Pieces #2, #5 | Circuit compiles; proof verifies |
 | Layer 4 | Immutable anchoring (Solidity contract) | Piece #6 | Spec sealed; not yet deployed |
@@ -95,7 +96,9 @@ The UNDC's eBPF LSM module intercepts specific syscall paths at the kernel level
 
 **Current state:**
 - The eBPF module compiles, loads on a test kernel, and attaches to `bprm_check_security`. The hook fires on every `execve`; ring-buffer events flow to userspace in real time.
-- The map lookup for policy enforcement currently returns NULL on seeded entries. The `-EPERM` enforcement branch is implemented but not yet reached. Full diagnostic tracked as issue [#23](https://github.com/RootArchitect-UNDC/Universal-Non-Destruction-Constraint-UNDC/issues/23).
+- On October 4, 2026, the earlier hash-map lookup issue was resolved by replacing that lookup with a fixed filename comparison. The hook returned `-EPERM` for the designated executable on the tested WSL2 kernel. See [issue #23](https://github.com/RootArchitect-UNDC/Universal-Non-Destruction-Constraint-UNDC/issues/23), [COVERAGE.md](COVERAGE.md), and the [October 4 demonstration record](UNDC_ENFORCEMENT_DEMONSTRATED_2026-10-04.md).
+- On December 30, 2026, the Lead Architect reported a subsequent controlled demonstration showing baseline execution, denial of the designated target, successful execution of a control, and restoration after deactivation. [Demonstration video](https://youtu.be/hmk4bsPLi34).
+- These results are limited to the tested configuration. Broader dynamic policy coverage, live per-event cryptographic verification and anchoring, and independent replication remain future work.
 
 **What LSM hooks do and do not do:**
 - They intercept the specific kernel call paths they are attached to.
@@ -158,7 +161,7 @@ All licensing terms are sealed in the record and publicly verifiable:
 | **Component** | **Status** |
 |---------------|------------|
 | ZK Circuit | ✅ Compiles and verifies — `[INFO] snarkJS: OK!` |
-| eBPF Module | ✅ Compiles, loads, attaches, and fires on every `execve`; enforcement lookup unresolved (issue #23) |
+| eBPF Module | ✅ Compiles, loads, attaches, emits events, and selectively denies the designated target in the documented test |
 | Userspace Daemon | ✅ Written, wired, and consuming events in real time |
 | Merkle Tree Generator | ✅ Compiles and runs |
 | Smart Contract | 📄 Spec sealed; not yet deployed |
