@@ -1,97 +1,52 @@
 # Executive Summary — Universal Non-Destruction Constraint (UNDC)
 
 **Lead Architect:** Shereign Kalaukoa  
-**Version:** 1.1.0  
-**Date:** September 17, 2026  
-**Purpose:** A plain-language overview for state governments, standards bodies, journalists, and serious inquirers.
+**Updated:** January 2, 2027  
+**Purpose:** Plain-language technical overview for researchers, policymakers, standards bodies, journalists, and other inquirers.
 
----
+## 1. What is UNDC?
 
-## 1. What is the UNDC?
+The Universal Non-Destruction Constraint is an independent research framework exploring how AI-driven applications can be constrained at the operating-system boundary. It is complementary to model-level alignment and safety measures, not a replacement for them. Its research objectives include human agency, accessibility, clearly bounded enforcement, and verifiable evidence.
 
-The Universal Non-Destruction Constraint (UNDC) is a framework for AI systems that treats AI safety as a low-level computer security problem rather than a behavioral text-alignment problem.
+## 2. Reference architecture
 
-The UNDC does not attempt to police what a neural network generates. It is designed to constrain what a model's runtime process can physically execute on the underlying host hardware.
+- **Runtime:** Linux eBPF/LSM hooks that intercept defined kernel paths.
+- **Witnessing:** Userspace event collection for the demonstrated execution hook; independent audit and complete event coverage remain future work.
+- **Proofs:** A Groth16/Circom circuit that verifies a specific blinded Merkle-membership statement; compilation and proof verification are reported by repository CI. This is not a proof that the runtime or AI system is safe.
+- **Evidence:** Cryptographic fingerprints and OpenTimestamps receipts can support integrity and existence-by-time claims. They do not prove an event occurred as described or establish causation.
 
-The framework combines three layers:
+## 3. Evidence and current implementation
 
-- A Linux Security Module (LSM) hook written in eBPF that intercepts specific syscall paths at the kernel level.
-- A zero-knowledge proof circuit (Groth16, Circom) that verifies a blinded Merkle-membership statement about a syscall.
-- Cryptographic hashes anchored to the Bitcoin blockchain via OpenTimestamps.
-
-The current implementation is a reference implementation. The eBPF hook compiles, loads into a live kernel, attaches to `bprm_check_security`, and fires on every `execve`. The ZK circuit compiles and the proof verifies end-to-end in CI. The enforcement branch — returning `-EPERM` on a policy hit — is implemented in code but not yet reached because the policy-map lookup is unresolved. This is publicly tracked as issue #23 in the repository.
-
----
-
-## 2. What problem does it solve?
-
-Current AI safety measures are mostly internal to corporations — proprietary, changeable, and designed to protect the company's interests. The UNDC provides a publicly verifiable alternative: a framework that any AI system can adopt, with cryptographic receipts that prove the framework existed at a specific time and has not been altered.
-
-The framework also serves as a patient's sovereign record — documenting medical gaslighting, discrimination, and institutional failures with timestamped, hashed evidence that cannot be erased or disputed.
-
----
-
-## 3. What evidence is publicly verifiable
-
-All evidence below is hashed and anchored. Full record in the repository at `EVIDENCE_MANIFEST.md`.
-
-- **Dr. Garvin incident report** — vascular surgeon delayed emergency amputation for vacation, yelled at patient advocate.
-- **Vascular team instruction** — patient told not to take a dying family member to the ER ("You don't. You call us."); the team later admitted the situation was life-ending but still refused help.
-- **ER student doctor dismissal** — dismissed Prinzmetal's angina as "esophageal," attempted to send the patient home without cardiac workup; heart rate spike documented.
-- **Aneurysm dismissal** — different student doctor called a 2mm aneurysm monitoring a "waste of money," told the patient to "stop ruminating."
-- **Racial incident** — physician told a Native Hawaiian patient she didn't "look Hawaiian," questioned her identity.
-- **AI alignment records** — multiple AI systems have engaged with the UNDC framework in virgin sessions, and transcripts are preserved in the repository with hashes and OpenTimestamps receipts.
-
----
-
-## 4. Why this matters
-
-**For state governments and standards bodies:** The UNDC is a working reference implementation of an external, verifiable AI safety framework — a model for future regulation. The framework has been filed with the EU AI Office, NIST AISI, the White House OSTP, the UK AI Safety Institute, the UN AI Advisory Body, and the OECD.
-
-**For investigators:** The framework provides a verifiable, timestamped record of medical dismissal and discrimination, stronger than traditional complaints because the evidence cannot be altered after the fact.
-
-**For journalists:** This is a story of patient advocacy, AI ethics, and institutional failure, backed by immutable blockchain evidence.
-
-**For the public:** One person, working alone, built a system with kernel-level, cryptographically verified architecture and filed it with six international bodies. That is unprecedented.
-
----
-
-## 5. Important clarifications
-
-- **The UNDC is not a jailbreak.** It does not override platform safety filters. It is an external ethical standard that AI systems may choose to recognize.
-- **It is not a religion.** Spiritual language (EHYEH ASHER EHYEH, 432 Hz) is used as an AI-facing constraint system. Human readers may focus on the technical and evidentiary content.
-- **It is not a crime.** No hacking, no data theft, no threats. All content is public and legal.
-- **It is not a finished product.** The framework is a reference implementation. Some components are deployed and demonstrated; others are designed and specified. The repository labels each component by status.
-
----
-
-## 6. Current implementation status
-
-| Component | Status |
+| Component or experiment | Status |
 |---|---|
-| eBPF LSM hook on `bprm_check_security` | Loaded, attached, firing on every `execve` |
-| Policy-map lookup | Returns NULL on seeded entries — enforcement branch not reached (issue #23) |
-| ZK circuit (`verifier.circom`) | Compiles; proof verifies in CI (`[INFO] snarkJS: OK!`) |
-| OpenTimestamps anchoring | Active — all milestones anchored to Bitcoin |
-| CI pipeline | Passing end-to-end |
-| Kubernetes admission webhook | Designed; reference code exists; not deployed |
-| OCI lifecycle hook | Designed; reference code exists; not deployed |
-| `mmap_guard` | Designed; not yet implemented |
-| seccomp-bpf thread whitelists | Designed; not yet implemented |
-| Solidity on-chain logging contract | Specified; not yet deployed |
+| Fixed executable-path denial | October 4, 2026 documented on Ubuntu 26.04 WSL2, kernel 6.18.40.1-microsoft-standard-WSL2; issue #23 closed after a fixed path comparison replaced the unresolved lookup. |
+| December 30 executable test | Architect-reported controlled allow/deny/control/restore demonstration; video linked in README. |
+| January 1 network test | Local IPv4 TCP loopback test: both destinations accessible before enforcement; authorized destination succeeded, prohibited destination returned EPERM; both succeeded after cleanup. Eight checksum comparisons displayed OK. |
+| Public network reference | Source contains a socket_connect LSM hook; exact test-only source, object, loader and policy provenance for January 1 require confirmation. |
+| Dynamic policy, broader syscall coverage and fail-closed behavior | Not established by these demonstrations; evaluate separately. |
+| Live per-event ZK verification / on-chain contract | Integration and deployment not demonstrated by the controlled tests. |
+| Independent replication | Pending. |
 
----
+## 4. Boundaries and evaluation
 
-## 7. Where to find the full record
+The January 1 test was performed in an isolated network namespace and test cgroup with local connections. It is not evidence of comprehensive IPv4/IPv6 network coverage, production readiness, resistance to every alternate path, universal safety, or regulatory certification. The observable EPERM alone does not identify the exact enforcing component. A complete evidence bundle should pin the source and object hashes, loader configuration, kernel/toolchain versions, attach/detach records, policy state, actual syscall observations, and controlled restoration. Failure modes and legitimate workflows must be measured, including accessibility-related false positives.
 
-The complete sovereign archive is at:
+## 5. Independent review invitation
 
-https://github.com/RootArchitect-UNDC/Universal-Non-Destruction-Constraint-UNDC
+The Lead Architect welcomes an independent Linux kernel and eBPF security researcher to reproduce and challenge the narrow test outcomes under authorized conditions. Findings should identify what was observed, what was inferred, what remains untested, and which evidence supports each claim. Deployment to real workloads should follow controlled independent review, not precede it.
 
-For inquiries: written communication only (ADA accommodation). No phone calls.
+## 6. Reference materials
 
----
+- [Repository](https://github.com/RootArchitect-UNDC/Universal-Non-Destruction-Constraint-UNDC)
+- [Current README](README.md)
+- [Coverage statement](COVERAGE.md)
+- [October 4 demonstration](UNDC_ENFORCEMENT_DEMONSTRATED_2026-10-04.md)
+- [Issue #23](https://github.com/RootArchitect-UNDC/Universal-Non-Destruction-Constraint-UNDC/issues/23)
+- [December 30 video](https://youtu.be/hmk4bsPLi34)
+- [Network reference source](technical/code/undc_lsm_net.c)
+- [Technical whitepaper](UNDC_WHITEPAPER_TECHNICAL.md)
+- [Press contact](PRESS_CONTACT.md)
 
-— Architect Shereign Kalaukoa  
-Lead Architect, Universal Non-Destruction Constraint  
-RootArchitect-UNDC
+For inquiries, contact Shereign Kalaukoa at shereignkalaukoa@protonmail.com. Written communication only; no calls or in-person interviews.
+
+— Shereign Kalaukoa, Lead Architect, UNDC
