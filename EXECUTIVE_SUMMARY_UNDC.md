@@ -20,7 +20,7 @@ The Universal Non-Destruction Constraint is an independent research framework ex
 | Component or experiment | Status |
 |---|---|
 | Fixed executable-path denial | October 4, 2026 documented on Ubuntu 26.04 WSL2, kernel 6.18.40.1-microsoft-standard-WSL2; issue #23 closed after a fixed path comparison replaced the unresolved lookup. |
-| December 30 executable test | Architect-reported controlled allow/deny/control/restore demonstration; video linked in README. |
+| December 30 executable test | Architect-reported controlled allow/deny/control/restore demonstration; recording not currently public. |
 | January 1 network test | Local IPv4 TCP loopback test: both destinations accessible before enforcement; authorized destination succeeded, prohibited destination returned EPERM; both succeeded after cleanup. Eight checksum comparisons displayed OK. |
 | Public network reference | Source contains a socket_connect LSM hook; exact test-only source, object, loader and policy provenance for January 1 require confirmation. |
 | Dynamic policy, broader syscall coverage and fail-closed behavior | Not established by these demonstrations; evaluate separately. |
@@ -42,7 +42,7 @@ The Lead Architect welcomes an independent Linux kernel and eBPF security resear
 - [Coverage statement](COVERAGE.md)
 - [October 4 demonstration](UNDC_ENFORCEMENT_DEMONSTRATED_2026-10-04.md)
 - [Issue #23](https://github.com/RootArchitect-UNDC/Universal-Non-Destruction-Constraint-UNDC/issues/23)
-- [December 30 video](https://youtu.be/hmk4bsPLi34)
+- [January 1, 2027 network enforcement demonstration video](https://youtu.be/S6WrW5XNQ0s?is=AyVAXF5O7oNav2Jx)
 - [Network reference source](technical/code/undc_lsm_net.c)
 - [Technical whitepaper](UNDC_WHITEPAPER_TECHNICAL.md)
 - [Press contact](PRESS_CONTACT.md)

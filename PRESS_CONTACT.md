@@ -37,7 +37,7 @@ The next milestone is independent technical validation. We welcome Linux kernel 
 - [Covered kernel paths and limitations](COVERAGE.md)
 - [October 4 execution demonstration](UNDC_ENFORCEMENT_DEMONSTRATED_2026-10-04.md)
 - [Issue #23 (closed)](https://github.com/RootArchitect-UNDC/Universal-Non-Destruction-Constraint-UNDC/issues/23)
-- [December 30 demonstration video](https://youtu.be/hmk4bsPLi34) (linked in the repository; independent review pending)
+- [January 1, 2027 network enforcement demonstration video](https://youtu.be/S6WrW5XNQ0s?is=AyVAXF5O7oNav2Jx) (separate from the December 30 executable test; independent replication pending)
 - [Network reference source](technical/code/undc_lsm_net.c) (not yet verified as the exact tested binary)
 - [Technical whitepaper](UNDC_WHITEPAPER_TECHNICAL.md)
 - [Executive summary for policymakers and journalists](EXECUTIVE_SUMMARY_UNDC.md)

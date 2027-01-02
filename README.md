@@ -97,7 +97,8 @@ The UNDC's eBPF LSM module intercepts specific syscall paths at the kernel level
 **Current state:**
 - The eBPF module compiles, loads on a test kernel, and attaches to `bprm_check_security`. The hook fires on every `execve`; ring-buffer events flow to userspace in real time.
 - On October 4, 2026, the earlier hash-map lookup issue was resolved by replacing that lookup with a fixed filename comparison. The hook returned `-EPERM` for the designated executable on the tested WSL2 kernel. See [issue #23](https://github.com/RootArchitect-UNDC/Universal-Non-Destruction-Constraint-UNDC/issues/23), [COVERAGE.md](COVERAGE.md), and the [October 4 demonstration record](UNDC_ENFORCEMENT_DEMONSTRATED_2026-10-04.md).
-- On December 30, 2026, the Lead Architect reported a subsequent controlled demonstration showing baseline execution, denial of the designated target, successful execution of a control, and restoration after deactivation. [Demonstration video](https://youtu.be/hmk4bsPLi34).
+- On December 30, 2026, the Lead Architect reported a subsequent controlled demonstration showing baseline execution, denial of the designated target, successful execution of a control, and restoration after deactivation.
+- A separate January 1, 2027 controlled local TCP network experiment is described in the [press kit](PRESS_CONTACT.md). [January 1 network enforcement demonstration video](https://youtu.be/S6WrW5XNQ0s?is=AyVAXF5O7oNav2Jx). Independent replication remains pending.
 - These results are limited to the tested configuration. Broader dynamic policy coverage, live per-event cryptographic verification and anchoring, and independent replication remain future work.
 
 **What LSM hooks do and do not do:**
