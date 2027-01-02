@@ -35,6 +35,6 @@ These are targeted, author-led tests. The January network experiment used a test
 
 Independent security review, reproducible test artifacts, explicit threat-model and coverage boundaries, accessible human oversight, and careful evaluation of false-positive restrictions. Researchers with Linux security and eBPF expertise are invited to help challenge and reproduce the results in controlled environments.
 
-See [current coverage](COVERAGE.md), the [October demonstration record](UNDC_ENFORCEMENT_DEMONSTRATED_2026-10-04.md), the [December demonstration](https://youtu.be/hmk4bsPLi34), and the [press kit](PRESS_CONTACT.md).
+See [current coverage](COVERAGE.md), the [October demonstration record](UNDC_ENFORCEMENT_DEMONSTRATED_2026-10-04.md), the [January 1 network enforcement demonstration video](https://youtu.be/S6WrW5XNQ0s?is=AyVAXF5O7oNav2Jx), and the [press kit](PRESS_CONTACT.md).
 
 **Contact:** shereignkalaukoa@protonmail.com (written communication only).
